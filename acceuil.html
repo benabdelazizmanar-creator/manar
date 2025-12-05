@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CinéVirtuel 🎬</title>
+  <link rel="stylesheet" href="acceuil.css">
+</head>
+<body>
+
+<header>
+  <h1>Bienvenue à CinéVirtuel 🎬</h1>
+  <p>Entre ton prénom pour commencer ton aventure cinématographique !<br>
+     Découvre les films, choisis tes personnages !</p>
+</header>
+
+<main>
+  <form action="type de film.html" method="get">
+    <label for="name">Ton prénom :</label>
+    <input type="text" id="name" name="name" placeholder="prenom" required>
+    <button type="submit">Commencer l’aventure</button>
+  </form>
+
+  <div class="hero-container">
+    <img src="images/cine.webp" alt="Cinéma" class="hero-image">
+    <div class="welcome-message">Bienvenue dans l’univers du cinéma ! 🌟</div>
+    <div id="clock" class="clock"></div>
+  </div>
+</main>
+
+<footer>
+  <p>Créé par Manar — Projet CinéVirtuel 🎬</p>
+</footer>
+
+<script>
+function updateClock() {
+    const clock = document.getElementById('clock');
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2,'0');
+    const minutes = String(now.getMinutes()).padStart(2,'0');
+    const seconds = String(now.getSeconds()).padStart(2,'0');
+    clock.textContent = `${hours}:${minutes}:${seconds}`;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
